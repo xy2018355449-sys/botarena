@@ -112,3 +112,26 @@ pre.code, textarea {
 textarea { background: #fff; color: var(--ink); border: 1px solid var(--line); }
 .row { display: flex; gap: 10px; align-items: center; margin: 8px 0; }
 footer { padding: 0 20px 14px; color: var(--muted); font-size: 12.5px; }
+
+/* Polish pass: seat accents, verdict pill, champion treatment. */
+.bot-panel { border-top: 4px solid var(--teal); }
+.bot-panel.b { border-top-color: var(--amber); }
+.transport .verdict:not(:empty) {
+  background: #fdf3d7; border: 1px solid var(--amber); color: var(--ink);
+  border-radius: 999px; padding: 4px 14px;
+}
+table.log tr.current td { background: #fbeec3; font-weight: 600; }
+.champion {
+  font-size: 16.5px; font-weight: 700; margin: 4px 0 10px;
+  background: #fdf6e0; border: 1px solid var(--amber); border-radius: 10px;
+  padding: 9px 14px;
+}
+table.board tr.champion-row td { background: #fdf6e0; }
+.ptsbar {
+  display: inline-block; width: 90px; height: 9px; margin-left: 8px;
+  background: #eee7d4; border-radius: 5px; overflow: hidden; vertical-align: middle;
+}
+.ptsbar i { display: block; height: 100%; background: var(--amber); }
+td.pos { color: var(--teal); font-weight: 700; }
+td.neg { color: var(--rose); font-weight: 700; }
+.order-card { background: linear-gradient(180deg, #fffdf7, #faf3df); }

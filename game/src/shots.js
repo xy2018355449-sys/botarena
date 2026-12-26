@@ -9,7 +9,7 @@ export function applyShot(api) {
   const seed = Number(params.get('seed') ?? 42) || 42;
   if (shot === 'arena') {
     api.showTab('arena');
-    api.arenaSet('sprint', 'taktik-v2', seed, 14); // mid-duel: leg 1, order 14 revealed
+    api.arenaSet('sprint', 'taktik-v2', seed, 60); // the finished duel: verdict shown, log scrolled to the last orders
   } else if (shot === 'replay') {
     api.showTab('replay');
     api.replaySet('marge', 'taktik-v2', seed, 39); // leg 2, order 10: a contested order, won 22 vs 27

@@ -158,12 +158,18 @@ function renderArena() {
     k === 60
       ? duel.winner === null
         ? `Draw — ${duel.totals[xId]} : ${duel.totals[yId]}`
-        : `${botName(duel.winner)} wins the duel ${duel.totals[duel.winner]} : ${duel.totals[duel.winner === xId ? yId : xId]}`
+        : `🏆 ${botName(duel.winner)} wins the duel ${duel.totals[duel.winner]} : ${duel.totals[duel.winner === xId ? yId : xId]}`
       : '';
   document.querySelectorAll('#arena-log tbody tr').forEach((row, i) => {
     row.classList.toggle('current', i === k - 1);
     row.style.opacity = i < k ? '1' : '0.45';
   });
+  // Keep the current order's row visible inside the scrolling log.
+  if (k > 0) {
+    const wrap = document.querySelector('.log-wrap');
+    const row = document.querySelectorAll('#arena-log tbody tr')[k - 1];
+    if (wrap && row) wrap.scrollTop = Math.max(0, row.offsetTop - wrap.offsetTop - 90);
+  }
 }
 
 function renderArenaLog() {
@@ -260,11 +266,16 @@ function renderBoard() {
     }
   }
   const sorted = [...rows.values()].sort((a, b) => b.pts - a.pts || b.scored / b.p - a.scored / a.p);
+  const top = sorted[0];
+  $('board-champion').textContent =
+    `🏆 League champion: ${top.bot.name} — ${top.pts} league points, ${top.w} wins in ${top.p} duels, ${(top.scored / top.p).toFixed(1)} points scored per duel.`;
+  const maxPts = Math.max(...sorted.map((r) => r.pts), 1);
   const tbody = document.querySelector('#board-table tbody');
   tbody.innerHTML = '';
   sorted.forEach((r, i) => {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${i + 1}</td><td><b>${r.bot.name}</b></td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td><b>${r.pts}</b></td><td class="num">${(r.scored / r.p).toFixed(1)}</td>`;
+    if (i === 0) tr.className = 'champion-row';
+    tr.innerHTML = `<td>${i + 1}</td><td><b>${r.bot.name}</b></td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td><b>${r.pts}</b> <span class="ptsbar"><i style="width:${(r.pts / maxPts) * 100}%"></i></span></td><td class="num">${(r.scored / r.p).toFixed(1)}</td>`;
     tbody.appendChild(tr);
   });
 }
@@ -292,7 +303,7 @@ function renderVersions() {
       v1Total += s1; v2Total += s2;
       const tr = document.createElement('tr');
       tr.innerHTML = `<td>${opp.name}</td><td>${seed}</td><td>${s1}</td><td>${s2}</td>
-        <td class="num">${s2 - s1 >= 0 ? '+' : ''}${s2 - s1}</td>
+        <td class="num ${s2 - s1 >= 0 ? 'pos' : 'neg'}">${s2 - s1 >= 0 ? '+' : ''}${s2 - s1}</td>
         <td>${outcome(d1, TaktikV1.id)} → ${outcome(d2, TaktikV2.id)}</td>`;
       tbody.appendChild(tr);
       if (!firstDiff) {
